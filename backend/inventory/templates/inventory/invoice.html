@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Invoice {{ sale.invoice_number }}</title>
+<style>body{font:14px system-ui,sans-serif;max-width:760px;margin:32px auto;color:#17251c}table{border-collapse:collapse;width:100%}th,td{padding:10px;border-bottom:1px solid #ccc;text-align:left}img{max-width:100px;max-height:65px}.total{font-weight:bold}@media print{body{margin:0;max-width:none}}</style></head>
+<body><h1>{{ details.business_name|default:sale.business.name }}</h1>
+{% if details.logo_data %}<img src="{{ details.logo_data }}" alt="Business logo">{% endif %}
+<p>{{ details.address }} {{ details.phone }}</p><h2>Invoice {{ sale.invoice_number }}</h2>
+<p>{{ sale.created_at }}<br>Customer: {{ details.customer_name|default:"Walk-in" }}</p>
+<table><thead><tr><th>Product</th><th>Quantity</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>
+{% for item in sale.items.all %}<tr><td>{{ item.product_name }}</td><td>{{ item.quantity }}</td><td>{{ item.unit_price }}</td><td>{{ item.subtotal }}</td></tr>{% endfor %}
+</tbody></table><p>Subtotal {{ sale.subtotal }}<br>Discount {{ sale.discount }}<br>Tax {{ sale.tax }}</p>
+<p class="total">Total {{ details.currency }} {{ sale.total }}</p><p>Payment {{ sale.payment_method }} / {{ sale.payment_status }}</p><p>{{ details.footer }}</p></body></html>
